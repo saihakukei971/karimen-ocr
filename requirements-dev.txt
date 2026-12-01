@@ -1,0 +1,10 @@
+# 試験・開発だけで使う部品（本番の見張りは使わない）。2026-10-08 に入れた版。入れ方: pip install -r requirements-dev.txt
+iniconfig==2.3.1
+pluggy==1.6.0
+Pygments==2.21.0
+pytest==9.1.1
+ruff==0.16.10
+# 2026-10-29 CI と手元の devtools で同じ版を使うため足した（型の検査・部品の層の決まり）
+grimp==3.17
+import-linter==2.15
+pyright==1.1.414

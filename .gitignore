@@ -1,0 +1,82 @@
+# 仮メンOCR：コードだけを管理する（白リスト方式）
+# 画像・PDF・読取結果CSV・キャッシュ・モデル・venv・ログ・名簿は入れない
+/*
+!/.gitignore
+!/README.md
+# 開発用の道具の設定（2026-10-08 リファクタリングPR1）
+!/pyproject.toml
+!/.gitattributes
+!/requirements.txt
+!/requirements-dev.txt
+!/*.sh
+!/*/
+/*/*
+!/*/env.sh
+!/karimen/
+!/karimen/*.py
+!/karimen/*.sh
+!/karimen/*.md
+!/karimen/*.ps1
+# 構成の作り直しで分けた部品のフォルダ（2026-10-08）。中の .py だけを入れる
+!/karimen/common/
+/karimen/common/*
+!/karimen/common/*.py
+!/karimen/data/
+/karimen/data/*
+!/karimen/data/*.py
+!/karimen/ocr/
+/karimen/ocr/*
+!/karimen/ocr/*.py
+# 2026-10-10 役割ごとに分けたフォルダ（ocr/pdf・ocr/reread・judge/ai）。中の .py だけを入れる
+!/karimen/ocr/pdf/
+/karimen/ocr/pdf/*
+!/karimen/ocr/pdf/*.py
+!/karimen/ocr/reread/
+/karimen/ocr/reread/*
+!/karimen/ocr/reread/*.py
+!/karimen/match/
+/karimen/match/*
+!/karimen/match/*.py
+!/karimen/judge/
+/karimen/judge/*
+!/karimen/judge/*.py
+!/karimen/judge/ai/
+/karimen/judge/ai/*
+!/karimen/judge/ai/*.py
+# 2026-10-19 AIの送り口（送り先ごとのファイル）を分けたフォルダ。中の .py だけを入れる
+!/karimen/judge/ai/send/
+/karimen/judge/ai/send/*
+!/karimen/judge/ai/send/*.py
+!/karimen/watch/
+/karimen/watch/*
+!/karimen/watch/*.py
+!/karimen/watch/base/
+/karimen/watch/base/*
+!/karimen/watch/base/*.py
+# 見張りの記録の出し方の設定（2026-10-08）
+!/karimen/settings/
+/karimen/settings/*
+!/karimen/settings/*.json
+# 試験の道具の場所の一覧（2026-10-08 リファクタリングPR1）
+# 2026-10-10 tests の .sh（run_all.sh・guard.sh）と .json（test_config.json）も規則で入るように直した（前は古い場所 /karimen/test_config.json を指していて、規則の上では外れていた）
+!/karimen/tests/
+/karimen/tests/*
+!/karimen/tests/*.py
+!/karimen/tests/*.sh
+!/karimen/tests/*.json
+!/tools/
+!/tools/*.py
+!/tools/*.sh
+# 要件・決めたこと・部品・運用の資料（2026-10-09）
+!/docs/
+!/docs/*.md
+!/docs/コード解説/
+!/docs/コード解説/*.md
+# 手作業の控え（*_bak*.py 等）は Git の履歴が代わりになるので入れない
+/karimen/*bak*
+/karimen/*_wip_*
+# 2026-10-29 CI の設定（PR ごとの検査と試験）。.github/workflows の .yml と、流す試験の一覧 .github/ci_tests.txt だけを入れる
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/*.yml
+!/.github/ci_tests.txt

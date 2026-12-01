@@ -1,0 +1,7 @@
+# 改行の決まり（2026-10-08 リファクタリングPR1）。Windows側のフォルダに置いても壊れないように
+# シェルのファイルは必ずLF（Windowsの改行CRLFになると bash で動かない）
+*.sh  text eol=lf
+*.py  text eol=lf
+# バッチは Windows の改行（CRLF）
+*.bat text eol=crlf
+*.ps1 text eol=crlf

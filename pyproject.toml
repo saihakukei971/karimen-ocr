@@ -1,0 +1,51 @@
+# 開発用の道具の設定（2026-10-08 リファクタリングPR1）。本番の動きには関係しない
+[tool.pytest.ini_options]
+testpaths = ["karimen/tests"]
+# 試験として読むのは test_*.py だけ（tests の中の道具 fault_test.py などを試験として読み込むと、その場で重い照合が動く）
+python_files = ["test_*.py"]
+pythonpath = ["karimen"]
+
+[tool.ruff]
+# 2026-10-09：書き方をそろえ終えたので、書き方の規則（E・W）も全部かける（F＝名前の打ち間違い・使っていない読み込み等）
+line-length = 200
+# 動かす Python は 3.14 以上（本番の部品一式は 3.14.4。型の注釈を実行のときに評価しない 3.14 の動きにも頼っている）。
+# 書式の直しだけは 3.13 向けにする：3.14 向けだと except (A, B): の括弧を外し、3.13 以前で読むと構文エラーに見えるため（2026-10-09）
+target-version = "py313"
+extend-exclude = ["*_bak*.py", "*_wip*.py"]
+
+[tool.ruff.format]
+# 文字列のかっこ（' と "）は今のまま（書き方の直しで差を増やさない）
+quote-style = "preserve"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+# E402（import がファイルの頭に無い）：読み取りの部品は、名簿の場所や送信機能の止め（openvino_guard）を先に済ませてから読み込む決まりがあり、順番に意味があるので外す
+ignore = ["E402"]
+
+[tool.ruff.lint.per-file-ignores]
+# 正解の表（データ）：1行が1枚の紙の正解なので折り返さない
+"karimen/tests/truth_all.py" = ["E501"]
+
+# 部品の層の決まり（2026-10-08）：上の層は下の層を読んでよいが、下の層は上の層を読まない（互いを読み合う形に戻さない）
+# 確かめ方: cd karimen && ~/ocr_test/devtools/venv/bin/lint-imports --config ../pyproject.toml
+[tool.importlinter]
+root_packages = ["common", "data", "ocr", "match", "judge", "watch"]
+
+[[tool.importlinter.contracts]]
+name = "層の向き：watch → judge → match → ocr → data → common"
+type = "layers"
+layers = ["watch", "judge", "match", "ocr", "data", "common"]
+
+[[tool.importlinter.contracts]]
+name = "見張りの土台（watch.base）は、見張りの流れ（loop・startup・intake・process_pdf）を読まない"
+type = "forbidden"
+source_modules = ["watch.base"]
+forbidden_modules = ["watch.loop", "watch.startup", "watch.intake", "watch.process_pdf"]
+
+# 型の検査（2026-10-09）。確かめ方: tools/typecheck.sh（部品の python の場所は試験の場所の一覧 test_config.json から渡す）
+[tool.pyright]
+include = ["karimen"]
+exclude = ["karimen/logs", "**/__pycache__"]
+extraPaths = ["karimen", "karimen/tests"]
+typeCheckingMode = "standard"
+pythonVersion = "3.14"

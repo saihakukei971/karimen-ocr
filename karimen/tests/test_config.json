@@ -1,0 +1,28 @@
+{
+  "説明": "試験の道具が使う場所の一覧（2026-10-08 リファクタリングPR1）。端末やフォルダが変わったら、ここだけ直す。本番のプログラムはこのファイルを読まない。試験のデータ（正解の表・読み取り済みのページ・AIの控え・名簿・開催場マスタ）は、本番から写して固定した物を使う（本番は毎日変わり、前後で入力がずれるため）",
+  "試験のデータの置き場": "/home/aokei/ocr_test/_refactor_wk/frozen",
+  "名簿": "/home/aokei/ocr_test/_refactor_wk/frozen/名簿.csv",
+  "試験の今日": "2026-10-08",
+  "開催場マスタ": "/home/aokei/ocr_test/_refactor_wk/frozen/開催場マスタ.csv",
+  "Tesseractの場所": "/home/aokei/ocr_test/tess/env/bin/tesseract",
+  "Windowsの一時フォルダ": "/mnt/c/Users/aokei28/AppData/Local/Temp/ocr_win",
+  "AIのキーのファイル": "/home/aokei/.config/karimen/gemini_key",
+  "名簿_手元のDB": "/home/aokei/.cache/keirin_kensho/work.db",
+  "現場の設定": "/mnt/c/Users/aokei28/Desktop/仮メンOCR_試作/設定.json",
+  "試験のPDFの置き場": "/mnt/c/Users/aokei28/Desktop/OCR/仮メン",
+  "読込済の置き場": "/mnt/c/Users/aokei28/Desktop/仮メンOCR_試作/5_読込済",
+  "結果の置き場": "/mnt/c/Users/aokei28/Desktop/仮メンOCR_試作/2_読取結果",
+  "松戸のPDF": "/mnt/c/Users/aokei28/Downloads/松戸1003仮番組.pdf",
+  "あっせん表のPDFの置き場": "/mnt/c/Users/aokei28/Desktop/OCR/あっせん表",
+  "描き直しの画像の置き場": "/mnt/c/Users/aokei28/AppData/Local/Temp/ocr_win/pdf",
+  "部品のpython": "/home/aokei/ocr_test/rapid/venv/bin/python",
+  "部品の環境": "/home/aokei/ocr_test/rapid/env.sh",
+  "見張りの入口": "watcher.py",
+  "メモリの上限の道具": "safe.sh",
+  "試験の出力の置き場": "/home/aokei/ocr_test/_refactor_wk/out",
+  "見本の出力のまとめ": "/home/aokei/ocr_test/_refactor_wk/out/g1",
+  "通しの試験のPDF": [
+    "20261003",
+    "20261006"
+  ]
+}

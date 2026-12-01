@@ -1,0 +1,44 @@
+# PR ごとの検査と、手元の試験データが要らない試験（2026-10-29）
+# ・本番への入れ替え（CD）はしない。本番は今までどおり版を決めて手で入れ替える
+# ・試験データ・Tesseract・Windows の cmd.exe が要る試験は、GitHub の実行の場では流せないので、ここでは流さない（手元とデスクで流す）
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+# CI に要るのは読むだけ（既定のトークンに書き込みを持たせない）
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: 部品を入れる（本番と同じ版。型の検査と層の決まりの道具も requirements-dev.txt の版）
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: 書き方の検査（ruff）
+        run: ruff check .
+      - name: 部品の層の決まり（import-linter）
+        working-directory: karimen
+        run: lint-imports --config ../pyproject.toml
+      - name: 型の検査（pyright）
+        run: pyright -p pyproject.toml
+      - name: 1ファイルの行数（350 行を超えたら止める。記録している .py を下の段まで全部）
+        run: python tools/check_lines.py $(git ls-files 'karimen/*.py')
+      - name: コード解説の引用が今のコードと同じか
+        run: python tools/check_code_docs.py
+      - name: 試験の設定の写しを作る（部品の python だけ CI の python に替える。ほかの場所は CI には無いまま）
+        run: |
+          python -c "import json,sys; c=json.load(open('karimen/tests/test_config.json',encoding='utf-8')); c['部品のpython']=sys.executable; json.dump(c,open('${{ runner.temp }}/test_config.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)"
+          echo "KARIMEN_TEST_CONFIG=${{ runner.temp }}/test_config.json" >> "$GITHUB_ENV"
+      - name: 試験（手元の試験データが無くても通るファイルだけ。一覧は .github/ci_tests.txt）
+        timeout-minutes: 10
+        run: python -m pytest -q -rfE -p no:cacheprovider $(grep -v '^#' .github/ci_tests.txt)

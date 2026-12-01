@@ -1,0 +1,70 @@
+# CI で流す試験（手元の試験データ・Windows の置き場・AI のキーが無くても通る物）。2026-10-29 CI のまねの条件（試験の設定の置き場を全部無い場所にした）で1ファイルずつ流して決めた
+# 足すときは、同じ条件で通るのを確かめてから足す。外した物と理由は末尾に書く
+karimen/tests/test_ai_anthropic.py
+karimen/tests/test_ai_fixes.py
+karimen/tests/test_ai_ki.py
+karimen/tests/test_ai_last_page.py
+karimen/tests/test_ai_log.py
+karimen/tests/test_ai_quota.py
+karimen/tests/test_ai_rival.py
+karimen/tests/test_ai_send.py
+karimen/tests/test_ai_sender.py
+karimen/tests/test_anchor_loose.py
+karimen/tests/test_anchor_loose_rows.py
+karimen/tests/test_anchor_reread.py
+karimen/tests/test_aomori_day1.py
+karimen/tests/test_backup_dump.py
+karimen/tests/test_backup_dump_oni.py
+karimen/tests/test_beppu_dayno.py
+karimen/tests/test_catch.py
+karimen/tests/test_cleanup.py
+karimen/tests/test_dayno.py
+karimen/tests/test_detail_log.py
+karimen/tests/test_detail_log_tools.py
+karimen/tests/test_entry_stops.py
+karimen/tests/test_frozen_pages.py
+karimen/tests/test_golden.py
+karimen/tests/test_guard.py
+karimen/tests/test_head_row.py
+karimen/tests/test_header_band.py
+karimen/tests/test_header_blobs.py
+karimen/tests/test_intake.py
+karimen/tests/test_ki_pair.py
+karimen/tests/test_ki_roster.py
+karimen/tests/test_log_reasons.py
+karimen/tests/test_mediation.py
+karimen/tests/test_missed_row_count.py
+karimen/tests/test_missing_image.py
+karimen/tests/test_ocr_render_fixes.py
+karimen/tests/test_ocr_shared_fixes.py
+karimen/tests/test_pdf_paths.py
+karimen/tests/test_process_fixes.py
+karimen/tests/test_quiet_failures_logged.py
+karimen/tests/test_race_before_ai.py
+karimen/tests/test_race_bigdigit.py
+karimen/tests/test_race_no_r.py
+karimen/tests/test_race_split.py
+karimen/tests/test_race_split_ai.py
+karimen/tests/test_rare_failures_logged.py
+karimen/tests/test_same_glyph.py
+karimen/tests/test_schedule.py
+karimen/tests/test_settings.py
+karimen/tests/test_tess.py
+karimen/tests/test_venue_wait.py
+karimen/tests/test_watch_catch_logs.py
+karimen/tests/test_watch_checks.py
+karimen/tests/test_ai_old_char.py
+karimen/tests/test_old_kanji.py
+karimen/tests/test_roster_venue_fixes.py
+karimen/tests/test_watch_fixes.py
+karimen/tests/test_logging_all.py
+# 名簿.csv・開催場マスタ.csv・現場の設定.json が無いと落ちる試験（同じファイルのほかの試験は流す）
+--deselect=karimen/tests/test_ai_old_char.py::test_no_new_same_name_pairs
+--deselect=karimen/tests/test_old_kanji.py::test_no_new_same_name_pairs
+--deselect=karimen/tests/test_roster_venue_fixes.py::test_check_venues_logs_duplicates
+--deselect=karimen/tests/test_watch_fixes.py::test_a7_venue_master_counts_same_table
+--deselect=karimen/tests/test_watch_fixes.py::test_a7_check_venues_logs_counts_and_stops
+--deselect=karimen/tests/test_logging_all.py::test_testcfg_cli_prints_same_values
+# test_guard.py は、試験の設定の「部品のpython」を CI の python に替えた写しで流す（替えないと guard.sh が待ちで止まる）
+# 外したファイル：test_rival_reg.py（読み込みの時に名簿.csv が要る）
+# 外したファイル：test_car_column.py・test_launcher_bat.py・test_mediation_paper.py・test_nonrace_page_row.py（CI では全部 skip になり、何も確かめないため）
